@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniPlan · Mapa de ocupación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="StyleMapa.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="brand" href="#" aria-label="UniPlan">
+    <svg viewBox="0 0 46 46" aria-hidden="true">
+      <g fill="#2B2E4A">
+        <rect x="0" y="0" width="12" height="12" rx="4"/><rect x="17" y="0" width="12" height="12" rx="4"/><rect x="34" y="0" width="12" height="12" rx="4"/>
+        <rect x="0" y="17" width="12" height="12" rx="4"/>
+        <rect x="0" y="34" width="12" height="12" rx="4"/><rect x="17" y="34" width="12" height="12" rx="4"/>
+      </g>
+      <g fill="#3DB98A">
+        <rect x="17" y="17" width="12" height="12" rx="4"/><rect x="34" y="17" width="12" height="12" rx="4"/><rect x="34" y="34" width="12" height="12" rx="4"/>
+      </g>
+    </svg>
+    <span>Uni<b>Plan</b></span>
+  </a>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="mapa">
+      <svg viewBox="0 0 24 24" fill="#2B2E4A" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/></svg>
+      Mapa
+    </button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="reservas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2B2E4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+      Mis reservas
+    </button>
+  </nav>
+
+  <div class="user">
+    <button id="userBtn" aria-haspopup="true" aria-expanded="false" aria-label="Menú de usuario">
+      <span class="avatar"><svg viewBox="0 0 24 24" fill="#1F2147" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-4.6 4-7 9-7s9 2.4 9 7z"/></svg></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="menu" id="userMenu">
+      <a href="#">Mi perfil</a><a href="#">Configuración</a><a href="#">Cerrar sesión</a>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <section class="top">
+    <div class="title">
+      <h1>Mapa de ocupación</h1>
+      <p>Biblioteca</p>
+    </div>
+    <ul class="legend" aria-label="Leyenda de ocupación">
+      <li><span class="dot g"></span><span>Verde<br>(baja)</span></li>
+      <li><span class="dot y"></span><span>Amarillo<br>(media)</span></li>
+      <li><span class="dot r"></span><span>Rojo<br>(alta)</span></li>
+    </ul>
+    <div class="pill"><span class="dot"></span>Ocupación baja · 32%</div>
+  </section>
+
+  <section class="map" aria-label="Plano de la biblioteca">
+    <div class="left">
+      <div class="shelves" id="shelves"></div>
+      <span class="vlabel">Estantes</span>
+    </div>
+
+    <div class="room"><div class="tables" id="tables"></div></div>
+
+    <div class="right">
+      <span class="vlabel">Sillas para computadora</span>
+      <div class="chairs" id="chairs"></div>
+    </div>
+  </section>
+
+  <section class="cards" aria-label="Salas">
+    <article class="card free" id="sala1">
+      <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#2B2E4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="36" height="20" rx="4"/><path d="M6 28h36M12 28v12M36 28v12M16 34h16"/><path d="M14 16h8M14 21h5" stroke="#13A98B"/></svg>
+      <div><h2>Sala 1</h2><small>4 personas</small></div>
+      <span class="chip free" id="chip1"><i></i><span>Libre</span></span>
+      <button class="btn" id="reservar" aria-pressed="false">Reservar</button>
+    </article>
+
+    <article class="card booked">
+      <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#2B2E4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="36" height="20" rx="4"/><path d="M6 28h36M12 28v12M36 28v12M16 34h16"/><path d="M14 16h8M14 21h5" stroke="#1566D6"/></svg>
+      <div><h2>Sala 2</h2><small>6 personas</small></div>
+      <span class="chip booked"><i></i><span>Reservada</span></span>
+    </article>
+  </section>
+</main>
+
+<script src="ScriptMapa.js"></script>
+</body>
+</html>

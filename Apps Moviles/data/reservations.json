@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "sala_id": 1,
+    "usuario_id": 1,
+    "fecha": "2026-11-29",
+    "inicio": "09:00",
+    "fin": "10:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 2,
+    "sala_id": 1,
+    "usuario_id": 1,
+    "fecha": "2026-12-10",
+    "inicio": "08:00",
+    "fin": "10:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 3,
+    "sala_id": 1,
+    "usuario_id": 1,
+    "fecha": "2026-11-29",
+    "inicio": "08:00",
+    "fin": "09:00",
+    "estado": "Cancelada"
+  }
+]

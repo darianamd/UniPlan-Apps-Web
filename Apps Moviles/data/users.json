@@ -1,0 +1,5 @@
+[
+  {"id": 1, "expediente": "2025162075", "nombre": "Rodolfo", "password": "1234", "rol": "Estudiante"},
+  {"id": 2, "expediente": "2025162014", "nombre": "Dariana", "password": "1234", "rol": "Estudiante"},
+  {"id": 3, "expediente": "2019000001", "nombre": "jefe", "password": "admin123", "rol": "Administrador"}
+]

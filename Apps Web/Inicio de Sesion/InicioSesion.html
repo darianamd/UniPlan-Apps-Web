@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniPlan · Iniciar sesión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="StylesInicio.css">
+</head>
+<body>
+  <main class="card">
+    <header class="brand">
+      <svg class="brand__icon" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="8" cy="8" r="5" fill="#1e1b4b"/><circle cx="24" cy="8" r="5" fill="#1e1b4b"/><circle cx="40" cy="8" r="5" fill="#1e1b4b"/>
+        <circle cx="8" cy="24" r="5" fill="#1e1b4b"/><circle cx="24" cy="24" r="5" fill="#34a98f"/><circle cx="40" cy="24" r="5" fill="#1e1b4b"/>
+        <circle cx="8" cy="40" r="5" fill="#1e1b4b"/><circle cx="24" cy="40" r="5" fill="#34a98f"/><circle cx="40" cy="40" r="5" fill="#34a98f"/>
+      </svg>
+      <span class="brand__name">Uni<span>Plan</span></span>
+    </header>
+
+    <h1>Iniciar sesión</h1>
+    <p class="subtitle">Ingresa con tu número de expediente</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="expediente">Número de expediente</label>
+        <div class="input">
+          <svg class="icon icon--left" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+            <circle cx="8.5" cy="10.5" r="2"/><path d="M5 16c.6-1.6 2-2.4 3.5-2.4S11.4 14.4 12 16"/>
+            <path d="M14.5 9.500h4M14.5 12h4M14.5 14.5h3"/>
+          </svg>
+          <input type="text" id="expediente" name="expediente" inputmode="numeric" autocomplete="username" placeholder="Ej. 2024001234">
+        </div>
+        <p class="error" id="expedienteError" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">Contraseña</label>
+        <div class="input">
+          <svg class="icon icon--left" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.500a4 4 0 0 1 8 0v3"/>
+          </svg>
+          <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Tu contraseña">
+          <button type="button" class="toggle" id="togglePassword" aria-label="Mostrar contraseña" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M1.5 12S5.500 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path class="slash" d="M4 4l16 16"/>
+            </svg>
+          </button>
+        </div>
+        <p class="error" id="passwordError" role="alert"></p>
+      </div>
+
+      <button type="submit" class="btn">
+        Iniciar sesión
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+
+    <footer>UniPlan · Sistema de Gestión y Reserva de Espacios de Estudio</footer>
+  </main>
+  <script src="ScriptInicio.js"></script>
+</body>
+</html>

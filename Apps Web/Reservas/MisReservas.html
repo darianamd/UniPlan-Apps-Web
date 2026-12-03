@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniPlan · Mis reservas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="StylesReservas.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="8" cy="8" r="5" fill="#1e1b4b"/><circle cx="24" cy="8" r="5" fill="#1e1b4b"/><circle cx="40" cy="8" r="5" fill="#1e1b4b"/>
+        <circle cx="8" cy="24" r="5" fill="#1e1b4b"/><circle cx="24" cy="24" r="5" fill="#34a98f"/><circle cx="40" cy="24" r="5" fill="#1e1b4b"/>
+        <circle cx="8" cy="40" r="5" fill="#1e1b4b"/><circle cx="24" cy="40" r="5" fill="#34a98f"/><circle cx="40" cy="40" r="5" fill="#34a98f"/>
+      </svg>
+      <span>Uni<b>Plan</b></span>
+    </a>
+    <nav class="nav__links">
+      <a href="#" class="nav__link">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        Mapa
+      </a>
+      <a href="#" class="nav__link is-active" aria-current="page">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        Mis reservas
+      </a>
+    </nav>
+    <button class="avatar" aria-label="Menú de usuario">
+      <svg viewBox="0 0 24 24" class="icon icon--fill"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c.800-4.5 4.2-6.5 8.5-6.5s7.7 2 8.5 6.5Z"/></svg>
+      <svg class="icon chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </header>
+
+   <main class="layout">
+    <section class="list">
+      <h1>Mis reservas</h1>
+      <p class="lead">Administra tus reservas de salas de estudio</p>
+      <h2 class="section-title">LISTADO DE MIS RESERVAS</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" data-tab="active" role="tab">Activas (<span id="countActive">0</span>)</button>
+        <button class="tab" data-tab="cancelled" role="tab">Canceladas (<span id="countCancelled">0</span>)</button>
+      </div>
+      <div id="reservations"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel__head">
+        <svg class="icon icon--lg" viewBox="0 0 24 24"><rect x="3" y="4.5" width="15" height="14" rx="2.5"/><path d="M3 9.5h15M7.5 2.5v4M13.5 2.5v4"/><circle cx="18" cy="18" r="4.5" fill="#fff"/><path d="M18 15.5v5M15.5 18h5"/></svg>
+        <h2>Nueva reserva</h2>
+      </div>
+
+      <div class="panel__body">
+        <h3 class="panel__title">NUEVA RESERVA</h3>
+        <p class="step">Paso 1: Sala</p>
+        <div class="rooms" id="roomChips"></div>
+
+        <div class="steps">
+          <div class="cal">
+            <p class="step">Paso 2: Fecha</p>
+            <div class="cal__head">
+              <button class="cal__nav" id="prevMonth" aria-label="Mes anterior"><svg class="icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <strong id="monthLabel"></strong>
+              <button class="cal__nav" id="nextMonth" aria-label="Mes siguiente"><svg class="icon" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+            <div class="cal__grid cal__dow"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+            <div class="cal__grid" id="calDays"></div>
+          </div>
+
+          <div class="time">
+            <p class="step">Paso 3: Horario</p>
+            <div class="selects">
+              <label>Hora de inicio<select id="startSel"></select></label>
+              <label>Hora de fin<select id="endSel"></select></label>
+            </div>
+            <div class="slots" id="slots"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel__foot">
+        <p class="summary" id="summary"></p>
+        <button class="btn" id="confirmBtn">Confirmar reserva</button>
+        <p class="note">Si el horario se traslapa con otra reserva, no se podrá confirmar</p>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="ScriptReservas.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "nombre": "Biblioteca",
+  "planta": "Planta baja",
+  "aforo": 100,
+  "personas": 55,
+  "modo": "manual",
+  "estado_manual": "media"
+}
