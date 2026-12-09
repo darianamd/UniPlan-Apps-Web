@@ -15,7 +15,9 @@ router.post('/', verificarToken, async (req, res) => {
     }
 
     // Validar que la fecha no sea en el pasado
-    const fechaActual = new Date().toISOString().split('T')[0];
+    // Fecha LOCAL (toISOString usa UTC y en México, después de las 18:00, ya es "mañana")
+    const hoy = new Date();
+    const fechaActual = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
     if (fecha < fechaActual) {
       return res.status(400).json({ error: 'No puedes reservar en fechas pasadas' });
     }

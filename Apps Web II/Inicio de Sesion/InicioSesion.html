@@ -21,20 +21,20 @@
     </header>
 
     <h1>Iniciar sesión</h1>
-    <p class="subtitle">Ingresa con tu número de expediente</p>
-
+    <p class="subtitle">Ingresa con tu correo electrónico</p>
+    
     <form id="loginForm" novalidate>
       <div class="field">
-        <label for="expediente">Número de expediente</label>
+        <label for="email">Correo electrónico</label>
         <div class="input">
           <svg class="icon icon--left" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
             <circle cx="8.5" cy="10.5" r="2"/><path d="M5 16c.6-1.6 2-2.4 3.5-2.4S11.4 14.4 12 16"/>
             <path d="M14.5 9.500h4M14.5 12h4M14.5 14.5h3"/>
           </svg>
-          <input type="text" id="expediente" name="expediente" inputmode="numeric" autocomplete="username" placeholder="Ej. 2024001234">
+          <input type="email" id="email" name="email" inputmode="email" autocomplete="username" placeholder="Ej. jesus@prueba.com">
         </div>
-        <p class="error" id="expedienteError" role="alert"></p>
+        <p class="error" id="emailError" role="alert"></p>
       </div>
 
       <div class="field">

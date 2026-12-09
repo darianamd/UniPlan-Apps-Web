@@ -3,25 +3,70 @@ const router = express.Router();
 const db = require('../db');
 const { verificarToken, soloAdmin } = require('../middleware/authMiddleware');
 
-// 1. ESTADÍSTICAS DEL ADMIN (Para la tabla y gráfica)
+// ---------- Lógica única del semáforo ----------
+const CAPACIDAD_BIBLIOTECA = 100;
+const SENSOR_TIMEOUT_MS = 5 * 60 * 1000; // sin lecturas en 5 min = sensor inactivo
+let ultimaLectura = null;                // última lectura recibida desde que arrancó el servidor
+
+async function obtenerSemaforo() {
+  const [rows] = await db.query('SELECT modo, estado_manual FROM estado_biblioteca WHERE id = 1');
+  const config = rows[0] || { modo: 'automatico', estado_manual: null };
+
+  const activo = !!ultimaLectura && Date.now() - ultimaLectura.momento < SENSOR_TIMEOUT_MS;
+  const pctSensor = activo
+    ? Math.min(100, Math.round((ultimaLectura.personas / CAPACIDAD_BIBLIOTECA) * 100))
+    : null;
+  const manual = config.modo === 'manual';
+
+  return {
+    modo: manual ? 'manual' : 'automatico',
+    nivel: manual ? config.estado_manual : (activo ? ultimaLectura.estado : null),
+    porcentaje: manual ? null : pctSensor,
+    porcentaje_sensor: pctSensor,
+    sensor_activo: activo
+  };
+}
+
+// 1. ESTADÍSTICAS DEL ADMIN (Para las cajitas, tabla y gráfica)
 router.get('/estadisticas', verificarToken, soloAdmin, async (req, res) => {
   try {
-    // Cuántas reservas hay por sala
+    // Cajita 1 y 3: Reservas activas, salas totales y salas con reservas activas
+    const [reservasActivas] = await db.query(
+      "SELECT COUNT(*) as total FROM reservas WHERE estado = 'activa'"
+    );
+    const [totalSalas] = await db.query(
+      "SELECT COUNT(*) as total FROM salas WHERE tipo = 'sala_privada'"
+    );
+    const [salasOcupadas] = await db.query(
+      "SELECT COUNT(DISTINCT sala_id) as total FROM reservas WHERE estado = 'activa' AND fecha = CURDATE()"
+    );
+
+    // Cajita 2 y 4: Estado del semáforo
+    const semaforo = await obtenerSemaforo();
+
+    // Datos extra para la tabla y gráfica que ya tenías
     const [reservasPorSala] = await db.query(`
       SELECT s.nombre, COUNT(r.id) as total_reservas 
       FROM salas s 
       LEFT JOIN reservas r ON s.id = r.sala_id 
       GROUP BY s.id
     `);
-
-    // Cuántos usuarios hay registrados
     const [totalUsuarios] = await db.query('SELECT COUNT(*) as total FROM usuarios');
 
     res.json({
+      // Datos para las cajitas
+      ocupacion_actual: semaforo.porcentaje_sensor, // null si el sensor no está activo
+      reservas_activas: reservasActivas[0].total,
+      salas_libres: totalSalas[0].total - salasOcupadas[0].total,
+      total_salas: totalSalas[0].total,
+      modo_semaforo: semaforo.modo,
+      
+      // Datos para la tabla y gráfica
       reservas_por_sala: reservasPorSala,
       total_usuarios: totalUsuarios[0].total
     });
   } catch (error) {
+    console.error(error);
     res.status(500).json({ error: 'Error al obtener estadísticas' });
   }
 });
@@ -29,10 +74,10 @@ router.get('/estadisticas', verificarToken, soloAdmin, async (req, res) => {
 // 2. EL SEMÁFORO (Ruta que consultan los estudiantes)
 router.get('/semaforo', verificarToken, async (req, res) => {
   try {
-    // Usamos la VISTA que ya creaste en tu archivo .sql
-    const [estado] = await db.query('SELECT * FROM v_estado_biblioteca');
-    res.json(estado[0]); 
+    res.set('Cache-Control', 'no-store');
+    res.json(await obtenerSemaforo());
   } catch (error) {
+    console.error(error);
     res.status(500).json({ error: 'Error al obtener el estado de la biblioteca' });
   }
 });
@@ -40,8 +85,11 @@ router.get('/semaforo', verificarToken, async (req, res) => {
 // 3. EL SENSOR IOT SIMULADO (Ruta que recibe las lecturas de personas)
 router.post('/iot/sensor', async (req, res) => {
   try {
-    const { personas_detectadas } = req.body;
-    
+    const personas_detectadas = Number(req.body.personas_detectadas);
+    if (req.body.personas_detectadas == null || !Number.isFinite(personas_detectadas) || personas_detectadas < 0) {
+      return res.status(400).json({ error: 'personas_detectadas debe ser un número mayor o igual a 0' });
+    }
+
     // Calculamos el color basado en la lectura (regla del semáforo)
     // Si hay más de 75 personas (de 100 de capacidad), es rojo
     let estado = 'verde';
@@ -53,6 +101,8 @@ router.post('/iot/sensor', async (req, res) => {
       'INSERT INTO lecturas_sensor (personas_detectadas, estado_calculado) VALUES (?, ?)',
       [personas_detectadas, estado]
     );
+
+    ultimaLectura = { personas: personas_detectadas, estado, momento: Date.now() };
 
     res.status(201).json({ message: 'Lectura IoT registrada', estado_calculado: estado });
   } catch (error) {
@@ -110,4 +160,16 @@ router.get('/reservas', verificarToken, soloAdmin, async (req, res) => {
     res.status(500).json({ error: 'Error al obtener el historial de reservas' });
   }
 });
+
+// 7. BORRAR TODO EL HISTORIAL (Solo el Admin)
+router.delete('/reservas', verificarToken, soloAdmin, async (req, res) => {
+  try {
+    const [result] = await db.query('DELETE FROM reservas');
+    res.json({ message: 'Historial borrado', eliminadas: result.affectedRows });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Error al borrar el historial' });
+  }
+});
+
 module.exports = router;

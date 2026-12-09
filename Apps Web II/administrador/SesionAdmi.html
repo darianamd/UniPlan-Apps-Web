@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniPlan · Panel de administrador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stylesAdmi.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="brand" href="#" aria-label="UniPlan">
+    <svg viewBox="0 0 46 46" aria-hidden="true">
+      <g fill="#251D50">
+        <rect x="0" y="0" width="12" height="12" rx="4"/><rect x="17" y="0" width="12" height="12" rx="4"/><rect x="34" y="0" width="12" height="12" rx="4"/>
+        <rect x="0" y="17" width="12" height="12" rx="4"/>
+        <rect x="0" y="34" width="12" height="12" rx="4"/><rect x="17" y="34" width="12" height="12" rx="4"/>
+      </g>
+      <g fill="#00A27F">
+        <rect x="17" y="17" width="12" height="12" rx="4"/><rect x="34" y="17" width="12" height="12" rx="4"/><rect x="34" y="34" width="12" height="12" rx="4"/>
+      </g>
+    </svg>
+    <span>Uni<b>Plan</b></span>
+  </a>
+
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#" class="tab active" id="tab-mapa">
+      <svg viewBox="0 0 24 24" fill="#251D50" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/></svg>
+      Mapa
+    </a>
+    <a href="#" class="tab" id="tab-reservas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#251D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+      Mis reservas
+    </a>
+    <a href="#" class="tab" id="tab-historial">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#251D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+      Historial
+    </a>
+  </nav>
+
+  <div class="user">
+    <button id="userBtn" aria-haspopup="true" aria-expanded="false" aria-label="Menú de usuario">
+      <span class="avatar"><svg viewBox="0 0 24 24" fill="#251D50" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-4.6 4-7 9-7s9 2.4 9 7z"/></svg></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="menu" id="userMenu">
+      <span>Administrador</span>
+      <a href="#" id="logoutLink" onclick="localStorage.clear(); window.location.href='../Inicio de Sesion/InicioSesion.html';">Cerrar sesión</a>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <section class="vista" id="vista-mapa">
+    <div class="kpis" aria-label="Indicadores">
+      <article class="kpi"><small>Ocupación actual</small><strong id="kpi-ocupacion">—</strong></article>
+      <article class="kpi"><small>Reservas activas</small><strong id="kpi-reservas">0</strong></article>
+      <article class="kpi"><small>Salas libres</small><strong id="kpi-salas">0 de 0</strong></article>
+      <article class="kpi"><small>Modo del semáforo</small><strong class="acento" id="kpi-modo">Automático</strong></article>
+    </div>
+
+    <section class="top">
+      <div class="title">
+        <h1>Mapa de ocupación</h1>
+        <p>Biblioteca · Planta baja</p>
+      </div>
+      <ul class="legend" aria-label="Leyenda de ocupación">
+        <li><span class="dot g"></span><span>Verde<br>(baja)</span></li>
+        <li><span class="dot y"></span><span>Amarillo<br>(media)</span></li>
+        <li><span class="dot r"></span><span>Rojo<br>(alta)</span></li>
+      </ul>
+      <div class="pill" id="pill"><span class="dot"></span><span id="pill-texto">Consultando ocupación…</span></div>
+    </section>
+
+    <section class="control" aria-label="Control del semáforo">
+      <div>
+        <h2>Control del semáforo</h2>
+        <p>Fija el estado a mano o deja que se calcule con la ocupación.</p>
+      </div>
+      <div class="estados" role="group" aria-label="Estado del semáforo">
+        <button class="estado" data-estado="verde" aria-pressed="false"><i></i>Verde</button>
+        <button class="estado" data-estado="amarillo" aria-pressed="false"><i></i>Amarillo</button>
+        <button class="estado" data-estado="rojo" aria-pressed="false"><i></i>Rojo</button>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="modoAuto" checked>
+        <span class="track"></span>
+        <span id="modoTxt">Automático</span>
+      </label>
+    </section>
+
+    <section class="map" aria-label="Plano de la biblioteca">
+      <div class="left">
+        <div class="shelves" id="shelves"></div>
+        <span class="vlabel">Estantes</span>
+      </div>
+      <div class="room" id="room" data-estado="verde"><div class="tables" id="tables"></div></div>
+      <div class="right">
+        <span class="vlabel">Sillas para computadora</span>
+        <div class="chairs" id="chairs"></div>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="Salas">
+      <article class="card free" id="sala1">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#251D50" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="36" height="20" rx="4"/><path d="M6 28h36M12 28v12M36 28v12M16 34h16"/><path d="M14 16h8M14 21h5" stroke="#00A27F"/></svg>
+        <div><h2>Sala 1</h2><small>4 personas</small></div>
+        <span class="chip free"><i></i><span>Libre</span></span>
+        <button class="btn card-btn" data-reservar="1">Reservar</button>
+      </article>
+      <article class="card free" id="sala2">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#251D50" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="36" height="20" rx="4"/><path d="M6 28h36M12 28v12M36 28v12M16 34h16"/><path d="M14 16h8M14 21h5" stroke="#3E8CC6"/></svg>
+        <div><h2>Sala 2</h2><small>6 personas</small></div>
+        <span class="chip free"><i></i><span>Libre</span></span>
+        <button class="btn card-btn" data-reservar="2">Reservar</button>
+      </article>
+    </section>
+  </section>
+
+  <section class="vista" id="vista-reservas" hidden>
+    <div class="reservas-layout">
+      <div class="left-column">
+        <div class="page-header">
+          <h2>Mis reservas</h2>
+          <p>Administra tus reservas de salas de estudio</p>
+        </div>
+        <div class="list-section">
+          <h3>Listado de mis reservas</h3>
+          <div class="filters">
+            <button class="filter-btn active" id="btn-activas">Activas (<span id="count-activas">0</span>)</button>
+            <button class="filter-btn" id="btn-canceladas">Canceladas (<span id="count-canceladas">0</span>)</button>
+          </div>
+          <div class="reservas-container">
+            <!-- Aquí el JavaScript inyectará las reservas reales -->
+          </div>
+        </div>
+      </div>
+
+      <div class="right-column">
+        <div class="nueva-reserva-panel">
+          <div class="panel-header"><h2>📅 Nueva reserva</h2></div>
+          <div class="panel-body">
+            <div class="step">
+              <h4>Paso 1: Sala</h4>
+              <div class="salas-options">
+                <div class="sala-option selected" data-sala="Sala 1 · 4 personas">Sala 1 · 4 personas<div class="check-icon">✓</div></div>
+                <div class="sala-option" data-sala="Sala 2 · 6 personas">Sala 2 · 6 personas</div>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step step-calendar">
+                <h4>Paso 2: Fecha</h4>
+                <div class="calendar-header">
+                  <button class="nav-arrow" aria-label="Mes anterior">&lt;</button>
+                  <strong>NOVIEMBRE 2026</strong>
+                  <button class="nav-arrow" aria-label="Mes siguiente">&gt;</button>
+                </div>
+                <div class="calendar-days-header"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+                <div class="calendar-grid" id="calendario"></div>
+              </div>
+              <div class="step step-hours">
+                <h4>Paso 3: Horario</h4>
+                <div class="time-selects">
+                  <div class="select-group"><label for="hora-inicio">Hora de inicio</label><select id="hora-inicio"></select></div>
+                  <div class="select-group"><label for="hora-fin">Hora de fin</label><select id="hora-fin"></select></div>
+                </div>
+                <div class="time-grid" id="horas"></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel-footer">
+            <p class="summary" id="resumen-reserva"></p>
+            <button class="btn-confirmar" id="btn-confirmar">Confirmar reserva</button>
+            <p class="warning">Si el horario se traslapa con otra reserva, no se podrá confirmar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vista" id="vista-historial" hidden>
+    <div class="historial-header">
+      <div class="page-header">
+        <h2>Historial global</h2>
+        <p>Registro de todas las reservas finalizadas y canceladas del sistema</p>
+      </div>
+      <button class="btn-borrar-historial" id="btnBorrarHistorial">Borrar Historial</button>
+    </div>
+    <div class="historial-tabla-container">
+      <table class="historial-tabla">
+        <thead><tr><th>ID reserva</th><th>Usuario</th><th>Sala</th><th>Fecha</th><th>Horario</th><th>Estado</th></tr></thead>
+        <tbody>
+          <!-- Aquí irá el historial real -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+<!-- MODAL DE RESERVA PARA ADMIN -->
+<div class="modal-overlay" id="modalReservaAdmi" hidden>
+  <div class="modal-card">
+    <h2 id="modalSalaNombreAdmi">Sala 1</h2>
+    <div class="modal-info">
+      <p><svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Capacidad<br><strong id="modalSalaCapAdmi">4 personas</strong></p>
+      <p><svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Ubicación<br><strong>Planta Baja - Parte Posterior</strong></p>
+      <p><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Estado<br><span class="chip free" style="margin-top: 4px; display: inline-flex;">Libre</span></p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-text" id="btnCerrarModalAdmi">Cancelar</button>
+      <button class="btn-primary-modal" id="btnConfirmarSalaAdmi">Sí, quiero reservar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="scriptAdmi.js"></script>
+</body>
+</html>

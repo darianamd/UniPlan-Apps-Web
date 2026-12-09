@@ -1,0 +1,249 @@
+/* =========================================================
+   UniPlan · Cliente (Mapa + Mis reservas)
+   ========================================================= */
+:root{
+  --green:#13A98B; --navy:#1F2147; --table:#2B2E4A; --chair:#D0E3F0;
+  --bg:#F9FAFB; --muted:#6B7188; --lavender:#E4E8FB;
+  --text:#1e293b; --line:#e2e8f0; --red:#b91c1c;
+  --teal:#0d9488; --teal-dark:#0f766e;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--navy);min-height:100vh;transition:background .2s}
+body[data-view="reservas"]{background:#F8FAFC}
+button{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.view[hidden]{display:none}
+
+/* =========================================================
+   HEADER (compartido)
+   ========================================================= */
+.header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:74px;padding:0 clamp(16px,5vw,76px);background:#fff;border-bottom:1px solid #E6E8EF}
+.brand{display:flex;align-items:center;gap:20px;font-family:'Poppins',sans-serif;font-weight:600;font-size:38px;letter-spacing:-.5px;color:var(--navy);text-decoration:none}
+.brand svg{width:46px;height:46px}
+.brand b{color:var(--green);font-weight:600}
+.nav-tabs{display:flex;align-items:center;gap:26px}
+.nav-tab{display:flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:16px;font-size:17px;font-weight:500;position:relative;transition:background .2s,color .2s}
+.nav-tab svg{width:24px;height:24px}
+.nav-tab.active{background:var(--lavender);font-weight:600}
+.nav-tab.active::after{content:"";position:absolute;left:19px;right:19px;bottom:-4px;height:4px;border-radius:4px;background:var(--green)}
+.nav-tab:not(.active){padding:0 8px}
+.nav-tab:not(.active):hover{color:var(--green)}
+.user{position:relative}
+.user>button{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.avatar{width:58px;height:58px;border-radius:50%;background:#D9DCF3;display:grid;place-items:center}
+.avatar svg{width:28px;height:28px}
+.menu{position:absolute;right:0;top:68px;min-width:180px;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(31,33,71,.15);padding:8px;display:none;z-index:5}
+.menu.open{display:block}
+.menu a{display:block;padding:10px 12px;border-radius:10px;font-size:15px;color:var(--navy);text-decoration:none}
+.menu a:hover{background:var(--bg)}
+
+/* =========================================================
+   VISTA: MAPA
+   ========================================================= */
+#view-mapa{
+  --lvl-bg:#E4F8C8; --lvl-dot:#4CC21A; --lvl-dot-ring:rgba(76,194,26,.15);
+  --lvl-a:#C6F58A; --lvl-b:#BEEF8A; --lvl-glow:rgba(190,240,120,.35);
+}
+#view-mapa[data-level="amarillo"]{
+  --lvl-bg:#FFF1BF; --lvl-dot:#F5C518; --lvl-dot-ring:rgba(245,197,24,.2);
+  --lvl-a:#FCE690; --lvl-b:#F8DB6E; --lvl-glow:rgba(245,197,24,.3);
+}
+#view-mapa[data-level="rojo"]{
+  --lvl-bg:#FBD5D6; --lvl-dot:#D4141C; --lvl-dot-ring:rgba(212,20,28,.15);
+  --lvl-a:#F7B0B3; --lvl-b:#F29094; --lvl-glow:rgba(212,20,28,.25);
+}
+.mapa-wrap{max-width:1376px;margin:0 auto;padding:28px clamp(16px,4.7vw,64px) 40px}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.title h1{font-family:'Poppins',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.8px;line-height:1.15;color:var(--navy)}
+.title p{margin-top:6px;font-size:clamp(16px,1.7vw,22px);color:var(--muted)}
+.legend{display:flex;align-items:center;gap:18px;font-size:14px;line-height:1.15;color:var(--navy)}
+.legend li{list-style:none;display:flex;align-items:center;gap:12px}
+.legend li+li{padding-left:18px;border-left:1px solid #D7DAE5}
+.dot{width:20px;height:20px;border-radius:50%;flex:none}
+.dot.g{background:#4CC21A}.dot.y{background:#F5C518}.dot.r{background:#D4141C}
+.pill{justify-self:end;display:flex;align-items:center;gap:14px;padding:16px 26px;border-radius:999px;background:var(--lvl-bg);font-weight:500;font-size:18px;white-space:nowrap;transition:background .3s}
+.pill .dot{width:18px;height:18px;background:var(--lvl-dot);box-shadow:0 0 0 3px var(--lvl-dot-ring)}
+
+.map{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:20px;gap:24px}
+.left{display:flex;justify-content:flex-end;align-items:center;gap:26px;padding-right:clamp(0px,3vw,40px)}
+.right{display:flex;justify-content:flex-start;align-items:center;gap:26px;padding-left:clamp(0px,3vw,40px)}
+.vlabel{font-family:'Poppins',sans-serif;font-weight:600;font-size:23px;color:var(--navy);writing-mode:vertical-rl;letter-spacing:.2px}
+.left .vlabel{transform:rotate(180deg)}
+.shelves{display:flex;flex-direction:column;gap:10px}
+.shelf{width:90px;height:34px;border-radius:10px;background:var(--green);box-shadow:0 6px 12px rgba(19,169,139,.22);transition:transform .2s,opacity .2s}
+.chairs{display:flex;flex-direction:column;gap:10px}
+.chair{width:76px;height:76px;border-radius:14px;background:var(--chair);display:grid;place-items:center;box-shadow:0 6px 14px rgba(80,120,160,.2);transition:transform .2s,opacity .2s}
+.chair svg{width:42px;height:42px}
+.map-room{width:min(436px,86vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,var(--lvl-a) 0%,var(--lvl-b) 100%);
+  box-shadow:0 0 90px 30px var(--lvl-glow);transition:background .4s,box-shadow .4s}
+.tables{width:98%;display:grid;grid-template-columns:repeat(5,1fr);gap:5.4%}
+.table{aspect-ratio:1.1;border-radius:16px;background:var(--table);box-shadow:0 8px 14px rgba(31,33,71,.3);transition:transform .2s,opacity .2s}
+.table:hover,.shelf:hover,.chair:hover{transform:scale(1.08);opacity:.88}
+.table:focus-visible,.shelf:focus-visible,.chair:focus-visible{transform:scale(1.08)}
+
+.cards{display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-top:-8px}
+.card{width:min(100%,242px);border-radius:16px;padding:14px 16px 16px;display:grid;grid-template-columns:auto 1fr auto;column-gap:14px;align-items:center;border:1.5px solid;box-shadow:0 8px 20px rgba(31,33,71,.08);transition:background .25s,border-color .25s}
+.card.free{background:#F1FCF3;border-color:#BCE9C8}
+.card.booked{background:#F3F6FF;border-color:#C7D5F1}
+.card svg.ico{width:44px;height:44px}
+.card h2{font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;color:var(--navy)}
+.card small{font-size:13px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:500;transition:background .25s,color .25s}
+.chip i{width:9px;height:9px;border-radius:50%}
+.chip.free{background:#D7F5D2;color:#1D7F2B}.chip.free i{background:#2DB52A}
+.chip.booked{background:#D8E7FA;color:#2859A6}.chip.booked i{background:#1566D6}
+.card-btn{grid-column:1/-1;margin-top:10px;height:34px;border-radius:999px;background:var(--green);color:#fff;font-weight:600;font-size:14px;transition:background .25s,transform .15s}
+.card-btn:hover{transform:translateY(-1px)}
+
+/* =========================================================
+   VISTA: MIS RESERVAS (mismos estilos que el administrador)
+   ========================================================= */
+.view-reservas{
+  --esmeralda:#00A27F; --intermedio:#3E8CC6; --marino:#251D50; --ceruleo:#3D89C0;
+  --blanco:#FFFFFF; --rojo:#D4141C; --bg:#F8FAFC; --muted:#6B7188; --borde:#E2E8F0;
+  color:var(--marino);
+}
+.view-reservas :focus-visible{outline-color:var(--esmeralda)}
+.main{max-width:1376px;margin:0 auto;padding:28px clamp(16px,4.7vw,64px) 40px}
+.reservas-layout{display:flex;gap:40px;width:100%}
+.left-column{flex:1.2}
+.right-column{flex:1}
+.page-header h2{font-family:'Poppins',sans-serif;font-size:36px;font-weight:700;margin-bottom:8px;letter-spacing:-.8px}
+.page-header p{font-size:18px;color:var(--muted);margin-bottom:32px}
+.list-section h3,.panel-body h3{font-size:14px;letter-spacing:1px;margin-bottom:16px;font-weight:700}
+.filters{display:flex;gap:12px;margin-bottom:24px}
+.filter-btn{padding:10px 20px;border-radius:24px;font-weight:600;font-size:14px;background:#F1F5F9;color:var(--muted);transition:.2s}
+.filter-btn.active{background:var(--marino);color:var(--blanco)}
+.reservas-container{display:flex;flex-direction:column;gap:16px}
+.reserva-card{display:flex;background:var(--blanco);padding:24px;border-radius:16px;box-shadow:0 4px 6px -1px rgba(37,29,80,.06);border:1px solid var(--borde);align-items:center;gap:20px;transition:.3s}
+.reserva-card.cancelada{opacity:.6}
+.reserva-icon{font-size:32px}
+.reserva-info{flex:1}
+.reserva-title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.reserva-title-row h4{font-size:20px;font-weight:700}
+.personas{font-size:16px;font-weight:400;color:var(--muted)}
+.status{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.status.activa{background:rgba(0,162,127,.14);color:var(--esmeralda)}
+.status.cancelada-tag{background:#F1F5F9;color:#64748B}
+.status.rechazada-tag{background:rgba(212,20,28,.12);color:var(--rojo)}
+.fecha{font-size:16px;color:var(--muted);margin-bottom:12px}
+.detalles-row{display:flex;gap:24px;font-size:14px;color:var(--muted);align-items:center}
+.id{font-family:monospace;font-size:15px;color:var(--marino);font-weight:600}
+.btn-cancelar-reserva{border:2px solid var(--rojo);color:var(--rojo);padding:10px 20px;border-radius:24px;font-weight:600;font-size:14px;transition:.2s}
+.btn-cancelar-reserva:hover{background:rgba(212,20,28,.08)}
+.nueva-reserva-panel{background:var(--blanco);border-radius:16px;box-shadow:0 10px 24px rgba(37,29,80,.1);border:1px solid var(--borde);overflow:hidden}
+.panel-header{padding:24px;border-bottom:1px solid var(--borde)}
+.panel-header h2{font-family:'Poppins',sans-serif;font-size:24px;font-weight:600}
+.panel-body{padding:32px}
+.step{margin-bottom:32px}
+.step h4{font-size:16px;margin-bottom:12px}
+.salas-options{display:flex;gap:12px;flex-wrap:wrap}
+.sala-option{position:relative;display:flex;align-items:center;justify-content:center;padding:12px 20px;border:2px solid var(--borde);border-radius:12px;background:var(--blanco);font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;transition:.2s}
+.sala-option:hover{border-color:var(--esmeralda)}
+.sala-option.selected{border-color:var(--esmeralda);color:var(--marino);font-weight:600}
+.check-icon{position:absolute;top:-8px;right:-8px;background:var(--esmeralda);color:var(--blanco);width:20px;height:20px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:12px;font-weight:700;line-height:1}
+.step-row{display:flex;gap:24px}
+.step-calendar,.step-hours{flex:1}
+.calendar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.calendar-header strong{font-size:14px;letter-spacing:1px}
+.nav-arrow{font-size:18px;color:var(--muted)}
+.calendar-days-header,.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.calendar-days-header{font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600}
+.calendar-grid{gap:4px;font-size:14px}
+.num{padding:8px 0;cursor:pointer;border-radius:50%}
+.num:hover:not(.disabled){background:#F1F5F9}
+.num.disabled{color:#CBD5E1;cursor:default}
+.num.selected{background:var(--marino);color:var(--blanco);font-weight:600;box-shadow:0 0 0 2px var(--esmeralda)}
+.time-selects{display:flex;gap:12px;margin-bottom:16px}
+.select-group{flex:1;display:flex;flex-direction:column;gap:4px}
+.select-group label{font-size:12px;color:var(--muted)}
+.select-group select{padding:10px;border-radius:8px;border:1px solid var(--borde);font-size:14px;color:var(--marino);background:var(--blanco)}
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.time-btn{padding:10px 0;border:1px solid var(--borde);background:var(--blanco);border-radius:8px;font-size:12px;transition:.2s}
+.time-btn:hover:not(.disabled){border-color:var(--esmeralda)}
+.time-btn.selected{background:var(--intermedio);color:var(--blanco);border-color:var(--intermedio)}
+.time-btn.disabled{background:#F1F5F9;color:#94A3B8;cursor:not-allowed;border-color:transparent}
+.panel-footer{padding:24px 32px;border-top:1px solid var(--borde);text-align:center}
+.summary{font-size:16px;font-weight:600;margin-bottom:16px}
+.btn-confirmar{width:100%;background:var(--esmeralda);color:var(--blanco);padding:16px;border-radius:12px;font-size:18px;font-weight:700;transition:.2s;margin-bottom:12px}
+.btn-confirmar:hover{opacity:.9}
+.warning{font-size:12px;color:var(--muted)}
+.btn-confirmar:disabled{opacity:.45;cursor:not-allowed}
+
+/* Icono del modal de reserva */
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* Toast (global) */
+.toast{position:fixed;left:50%;bottom:28px;z-index:50;transform:translate(-50%,30px);padding:12px 22px;border-radius:999px;background:var(--navy);color:#fff;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:1100px){
+  .brand{font-size:30px;gap:12px}.brand svg{width:38px;height:38px}
+  .top{grid-template-columns:1fr auto}
+  .legend{grid-column:1/-1;order:3;justify-content:center}
+  .reservas-layout{flex-direction:column}
+}
+@media (max-width:900px){
+  .map{grid-template-columns:1fr;justify-items:center;gap:22px}
+  .left,.right{padding:0;justify-content:center;width:100%}
+  .left{order:2;flex-direction:column-reverse;gap:10px}
+  .map-room{order:1}
+  .right{order:3;flex-direction:column;gap:10px}
+  .vlabel{writing-mode:horizontal-tb;font-size:18px}
+  .left .vlabel{transform:none}
+  .shelves{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px;max-width:100%}
+  .shelf{width:clamp(48px,14vw,90px);height:30px}
+  .chairs{flex-direction:row;gap:10px}
+  .chair{width:clamp(56px,18vw,76px);height:clamp(56px,18vw,76px)}
+  .cards{margin-top:22px}
+  .step-row{flex-direction:column}
+}
+@media (max-width:700px){
+  .header{height:auto;padding:12px 16px;flex-wrap:wrap}
+  .nav-tabs{order:3;width:100%;justify-content:center;gap:10px}
+  .nav-tab{padding:0 16px;height:44px}.nav-tab:not(.active){padding:0 12px}
+  .avatar{width:46px;height:46px}.menu{top:56px}
+  .top{grid-template-columns:1fr}
+  .pill{justify-self:start;font-size:15px;padding:12px 20px}
+  .legend{gap:10px;justify-content:space-between}
+  .legend li+li{padding-left:10px}
+  .dot{width:16px;height:16px}
+  .pill .dot{width:14px;height:14px}
+  .cards{flex-direction:column;align-items:center}
+  .card{width:min(100%,360px)}
+  .reserva-card{flex-wrap:wrap}
+  .panel-body{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* =========================================================
+   MODAL DE RESERVA
+   ========================================================= */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(31, 33, 71, 0.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+}
+.modal-overlay[hidden] { display: none; }
+.modal-card {
+  background: #fff; width: 90%; max-width: 400px;
+  border-radius: 24px; padding: 32px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  font-family: 'Inter', sans-serif; color: var(--navy);
+}
+.modal-card h2 { font-family: 'Poppins', sans-serif; font-size: 28px; margin-bottom: 24px; font-weight: 700; }
+.modal-info p { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+.modal-info .icon { width: 20px; height: 20px; stroke: var(--navy); stroke-width: 2; margin-bottom: 4px; }
+.modal-info strong { font-size: 16px; color: var(--navy); font-weight: 600; }
+.modal-actions { display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin-top: 30px; }
+.btn-text { background: none; border: none; color: var(--muted); font-weight: 500; font-size: 15px; cursor: pointer; }
+.btn-text:hover { color: var(--navy); }
+.btn-primary-modal { background: var(--navy); color: #fff; border: none; border-radius: 999px; padding: 12px 24px; font-weight: 600; font-size: 15px; cursor: pointer; transition: background 0.2s; }
+.btn-primary-modal:hover { background: #2B2E4A; }
